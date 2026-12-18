@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "5.2.2"
+  version: "5.3.0"
   python_check_max: "3.15"
 
 package:
@@ -12,10 +12,10 @@ package:
 source:
   - target_directory: dist
     url: https://files.pythonhosted.org/packages/source/r/robotframework-pabot/robotframework_pabot-${{ version }}.tar.gz
-    sha256: 497c3d72551c76eda21029df6a28c6b2ed227e63c4a8510e1c6a0690b9e2be91
+    sha256: 4e75d3da8c4d2a364c75cad70aff65cbafae022a48aecc9dcde270450942ff07
   - target_directory: src
     url: https://github.com/mkorpela/pabot/archive/refs/tags/${{ version }}.tar.gz
-    sha256: b40f9d49d5596cdd5fe8d8b62714e5f5726c4bda5de4f0f32736e49181c72a57
+    sha256: b56eb2476a373941ea9c4ca73a07e68270714f17b9c58b88a09edecbe988e409
 
 build:
   number: 0
