@@ -4,6 +4,8 @@ schema_version: 1
 context:
   version: "5.3.0"
   python_check_max: "3.15"
+  # test_exclusive_atest: expects repo layout with `src`
+  unlink_tests: test_exclusive_atest.py
 
 package:
   name: robotframework-pabot
@@ -21,8 +23,9 @@ build:
   number: 0
   noarch: python
   script:
+    - ${{ PYTHON }} -c "import os; [os.unlink(f'src/tests/{p}') for p in '''${{ unlink_tests }}'''.split()]"
     - cd dist
-    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+    - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
   python:
     entry_points:
       - pabot = pabot.pabot:main
@@ -44,18 +47,16 @@ tests:
         - etc/conda/test-files/robotframework-pabot/**
       site_packages:
         - pabot/**
-        - pabot-${{ version }}.dist-info/**
+        - robotframework_pabot-${{ version }}.dist-info/**
   - python:
+      imports: pabot
       pip_check: true
       python_version:
         - ${{ python_min }}.*
         - ${{ python_check_max }}.*
-      imports:
-        - pabot
-        - pabot.py3
   - files:
       source:
-        - src/tests/
+        - src/tests/**
     requirements:
       run:
         - python ${{ python_min }}.*
