@@ -3,7 +3,7 @@ schema_version: 1
 
 context:
   version: "5.2.2"
-  python_check_max: "3.14"
+  python_check_max: "3.15"
 
 package:
   name: robotframework-pabot
@@ -11,7 +11,7 @@ package:
 
 source:
   - target_directory: dist
-    url: https://pypi.org/packages/source/r/robotframework-pabot/robotframework_pabot-${{ version }}.tar.gz
+    url: https://files.pythonhosted.org/packages/source/r/robotframework-pabot/robotframework_pabot-${{ version }}.tar.gz
     sha256: 497c3d72551c76eda21029df6a28c6b2ed227e63c4a8510e1c6a0690b9e2be91
   - target_directory: src
     url: https://github.com/mkorpela/pabot/archive/refs/tags/${{ version }}.tar.gz
@@ -38,6 +38,13 @@ requirements:
     - robotframework-stacktrace >=0.4.1
 
 tests:
+  - package_contents:
+      strict: true
+      files:
+        - etc/conda/test-files/robotframework-pabot/**
+      site_packages:
+        - pabot/**
+        - pabot-${{ version }}.dist-info/**
   - python:
       pip_check: true
       python_version:
